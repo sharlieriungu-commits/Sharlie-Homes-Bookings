@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approve Booking</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f7f8fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .approve-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+    }
+    .approve-card h2 {
+      color: #800020;
+      margin-bottom: 20px;
+    }
+    button {
+      background: #800020;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover { background: #5a0017; }
+  </style>
+</head>
+<body>
+  <div class="approve-card">
+    <h2>Approve Booking</h2>
+    <p id="bookingInfo">Loading booking...</p>
+    <button id="approveBtn">Approve Booking</button>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const email = urlParams.get('email');
+
+    const bookingData = localStorage.getItem(email);
+    const infoEl = document.getElementById('bookingInfo');
+    const btn = document.getElementById('approveBtn');
+
+    if (!bookingData) {
+      infoEl.textContent = 'Booking not found.';
+      btn.style.display = 'none';
+    } else {
+      const booking = JSON.parse(bookingData);
+      infoEl.innerHTML = `<strong>${booking.name}</strong> - ${booking.apartment}<br>Check-in: ${booking.checkin}<br>Check-out: ${booking.checkout}<br>Status: ${booking.status}`;
+
+      btn.addEventListener('click', () => {
+        booking.status = 'Approved';
+        localStorage.setItem(email, JSON.stringify(booking));
+        infoEl.innerHTML += '<br><strong>Status updated to Approved!</strong>';
+        btn.style.display = 'none';
+      });
+    }
+  </script>
+</body>
+</html>
